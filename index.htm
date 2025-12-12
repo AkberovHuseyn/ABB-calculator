@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <title>ABB Calculator</title>
+    </head>
+    <body>
+        <header>
+            <div class="nav">
+                <nav class="navbar">
+                    <div class="navbar-left">
+                        <div class="logo">
+                            <img src="img/ABB_Logo.png" alt="">
+                        </div>
+                        <ul class="navbar-tabs">
+                            <li><a href="#">Individuals</a></li>
+                            <li><a href="#">Business</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Investor Relations</a></li>
+                        </ul>
+                    </div>
+                    <div class="navbar-right">
+                        <div class="navbar-item">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <div class="hr"></div>
+                        <div class="navbar-item">AZ</div>
+                        <div class="hr"></div>
+                        <div class="navbar-item">
+                            <i class="fa-solid fa-phone"></i> 937
+                        </div>
+                        <a href="#" class="service-btn">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Xidmət şəbəkəsi
+                        </a>
+                    </div>
+                    <div class="burgermenu">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="Calculator">
+                <div class="tag">
+                    <p>Calculate now</p>
+                </div>
+                <div class="container">
+                    <button id="cashloan-btn" class="active">Cash loan</button>
+                    <button id="deposit-btn">Deposit</button>
+                    <button id="carloan-btn">Car loan</button>
+                    <button id="mortgage-btn">Mortgage</button>
+                </div>
+                <div class="calc-all">
+                    <div class="calc">
+                        <div id="cashloan">
+                            <div>
+                                <div class="amount">
+                                    <label>Amount</label>
+                                    <span id="value">10000 ₼</span>
+                                </div>
+                                <input type="range" id="range" min="300" max="50000" value="10000">
+                                <div class="amount-limits">
+                                    <span>300 ₼</span>
+                                    <span>50000 ₼</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="term">
+                                    <label>Term</label>
+                                    <span id="value1">12 months</span>
+                                </div>
+                                <input type="range" id="range1" min="3" max="59" value="12">
+                                <div class="term-limits">
+                                    <span>3 months</span>
+                                    <span>59 months</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="interest-rate">
+                                    <label>Interest rate</label>
+                                    <span id="value2">12%</span>
+                                </div>
+                                <input type="range" id="range2" min="10.9" max="31.9" value="12" step="0.1">
+                                <div class="interest-rate-limits">
+                                    <span>10.9%</span>
+                                    <span>31.9%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="deposit">
+                            <div class="top-btns">
+                                <div id="payment-type">
+                                    <button class="payment-btn active-freq" data-type="monthly">Monthly</button>
+                                    <button class="payment-btn" data-type="annual">Annual</button>
+                                </div>
+                                <div id="currency">
+                                    <button class="currency-btn active-currency" data-currency="AZN">AZN</button>
+                                    <button class="currency-btn" data-currency="USD">USD</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="amount">
+                                    <label>Amount</label>
+                                    <span id="value3">300 ₼</span>
+                                </div>
+                                <input type="range" id="range3" min="300" max="3000000" value="300">
+                                <div class="amount-limits">
+                                    <span>300 ₼</span>
+                                    <span>3000000 ₼</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="term">
+                                    <label>Term</label>
+                                </div>
+                                <div>
+                                    <div class="deposit-buttons" id="durationContainer">
+                                        <button class="duration-btn active" data-duration="3">3</button>
+                                        <button class="duration-btn" data-duration="6">6</button>
+                                        <button class="duration-btn" data-duration="12">12</button>
+                                        <button class="duration-btn" data-duration="18">18</button>
+                                        <button class="duration-btn" data-duration="24">24</button>
+                                        <button class="duration-btn" data-duration="36">36</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="car-loan" style="display:none;">
+                            <div class="car-kinds">
+                                <button id="electric-btn" class="active">Electric</button>
+                                <button id="hybrid-btn">Hybrid</button>
+                                <button id="other-btn">Other</button>
+                            </div>
+                            <div id="electric">
+                                <div>
+                                    <div class="amount">
+                                        <label>Price of the car</label>
+                                        <span id="electric-amount">50000 ₼</span>
+                                    </div>
+                                    <input type="range" id="electric-range" min="300" max="500000" value="50000">
+                                    <div class="amount-limits">
+                                        <span>300 ₼</span>
+                                        <span>500000 ₼</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="interest-rate">
+                                        <label>Down payment percentage</label>
+                                        <span id="valueElektF">20%</span>
+                                    </div>
+                                    <input type="range" id="rangeElektF" min="10" max="90" value="20" step="0.1">
+                                    <div class="interest-rate-limits">
+                                        <span>10%</span>
+                                        <span>90%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="interest-rate">
+                                        <label>Loan term</label>
+                                        <span id="valueElektM">24 months</span>
+                                    </div>
+                                    <input type="range" id="rangeElektM" min="3" max="60" value="24">
+                                    <div class="interest-rate">
+                                        <span>3 months</span>
+                                        <span>59 months</span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div id="hybrid">
+                                <div>
+                                    <div class="amount">
+                                        <label>Amount</label>
+                                        <span id="hybrid-amount">50000 ₼</span>
+                                    </div>
+                                    <input type="range" id="rangeHibrid" min="300" max="500000" value="50000"
+                                        style="width:90%;">
+                                    <div class="amount-limits">
+                                        <span>50000 ₼</span>
+                                        <span>500000 ₼</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="amount">
+                                        <label>Down payment percentage</label>
+                                        <span id="valueHibridF">20%</span>
+                                    </div>
+                                    <input type="range" id="rangeHibridF" min="20" max="90" value="20" step="0.1"
+                                        style="width:90%;">
+                                    <div class="amount">
+                                        <span>20%</span>
+                                        <span>90%</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="amount">
+                                        <label>Loan term</label>
+                                        <span id="valueHibridM">12 months</span>
+                                    </div>
+                                    <input type="range" id="rangeHibridM" min="3" max="60" value="12" style="width:90%;">
+                                    <div class="amount">
+                                        <span>3 months</span>
+                                        <span>59 months</span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div id="other">
+                                <div>
+                                    <div class="amount">
+                                        <label>Amount</label>
+                                        <span id="valueDiger">50000 ₼</span>
+                                    </div>
+                                    <input type="range" id="rangeDiger" min="300" max="500000" value="50000" style="width:90%;">
+                                    <div class="amount-limits">
+                                        <span>300 ₼</span>
+                                        <span>500000 ₼</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="amount-limits">
+                                        <label>Down payment percentage</label>
+                                        <span id="valueDigerF">40%</span>
+                                    </div>
+                                    <input type="range" id="rangeDigerF" min="40" max="90" value="40" step="0.1"
+                                        style="width:90%;">
+                                    <div class="amount-limits">
+                                        <span>40%</span>
+                                        <span>90%</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="amount-limits">
+                                        <label>Loan term</label>
+                                        <span id="valueDigerM">24 ay</span>
+                                    </div>
+                                    <input type="range" id="rangeDigerM" min="3" max="60" value="24" style="width:90%;">
+                                    <div class="amount-limits">
+                                        <span>3 ay</span>
+                                        <span>59 ay</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="kreditpotek" style="display:none;">
+                            <div>
+                                <div class="amount-limits">
+                                    <label>Amount</label>
+                                    <span id="value8">100000 ₼</span>
+                                </div>
+
+                                <input type="range" id="range8" min="1" max="500000" value="100000" style="width:90%">
+
+                                <div class="amount-limits">
+                                    <span>1 ₼</span>
+                                    <span>500000 ₼</span>
+                                </div>
+                            </div>
+
+
+                            <div>
+                                <div class="amount-limits">
+                                    <label>Term</label>
+                                    <span id="value9">12 year(s)</span>
+                                </div>
+
+                                <input type="range" id="range9" min="3" max="59" value="3" style="width:90%;">
+
+                                <div class="amount-limits">
+                                    <span>1 year(s)</span>
+                                    <span>25 year(s)</span>
+                                </div>
+                            </div>
+
+
+                            <div style="margin-top: 15px;">
+                                <div style="width:50%; display:flex; justify-content:space-between;">
+                                    <label>İllik faiz:</label>
+                                    <span id="value10">8%</span>
+                                </div>
+
+                                <input type="range" id="range10" min="4" max="20" value="8" step="0.1" style="width:50%;">
+
+                                <div style="width:50%; display:flex; justify-content:space-between; color:#999;">
+                                    <span>4%</span>
+                                    <span>20%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kalstext">
+                        <div id="cashloan" style="width: 100%;">
+                            <div id="cashloan-res"></div> <button class="btn-result">Continue</button>
+                        </div>
+
+                        <div id="deposit" style="width: 100%; display: none;">
+                            <div id="depoResult"></div> <button class="btn-result">Continue</button>
+                        </div>
+
+                        <div id="car-loan" style="width: 100%; display: none;">
+                            <div id="autokreResult"></div> <button class="btn-result">Continue</button>
+                        </div>
+                    </div>
+            </section>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
